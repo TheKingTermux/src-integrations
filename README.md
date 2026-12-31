@@ -17,3 +17,14 @@ In order to use this in YouTube/Vanced you must first apply the smali mods appli
 * Decompile YouTube/Vanced using apktool (you only need to decompile the base apk files (for vanced you can get these using vanced manager and looking in android/data/com.vanced.manager for black or dark.apk), if you are decompiling stock youtube you must also merge a dpi split into it (todo))
 * Copy the pl folder from earlier into the dex class folder (remove any existing one completely first)
 * Recompile your modded YouTube/Vanced using apktool and sign it + all splits required for your device using the same key
+
+
+## Universal artifact metadata
+
+This repository uses `org.thekingtermux.artifact-metadata` schema v1. Run
+`python scripts/generate_source_metadata.py --root .` to create adjacent metadata sidecars
+for source files. The canonical fields include Author, Owner, Title, Subject, Created,
+Modified, Keywords, Copyright, Archive ID, Signature Status, and Trust Status.
+
+Unsigned source remains `unsigned` / `not_applicable`; the workflow validates and uploads
+the metadata bundle without claiming publisher trust.
